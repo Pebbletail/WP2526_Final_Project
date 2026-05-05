@@ -1,0 +1,62 @@
+<!-- Brook Brudnok -->
+<!-- 5/4/26 -->
+<!-- Lottery Ticket Scratchoffs -->
+
+<!DOCTYPE html>
+<html>
+  <header>
+    <title> Scratchoff Ticket Sim </title>
+    <link rel="stylesheet" href="index.css">
+  </header>
+
+  <body>
+
+    <div id="card">
+      <div id="scratchoff">
+
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div id="dropdown" class="drop-content">
+      <div class="drop-inner" onclick="refresh_ticket('5')">$5</div>
+      <div class="drop-inner" onclick="refresh_ticket('10')">$10</div>
+      <div class="drop-inner" onclick="refresh_ticket('25')">$25</div>
+    </div>
+
+    <div id="info-bar">
+      <div id="sessionInfo">
+        <h5 id="profitCount">$0</h5>
+        <h5 id="ticketCount"></h5>
+      </div>
+
+      <div id="new-scratcher" onclick="show_dropdown()">
+        New Ticket
+      </div>
+    </div>
+
+    <div id="reset" onclick="reset()">reset sim</div>
+
+    <script src="index.js"></script>
+
+  </body>
+</html>
