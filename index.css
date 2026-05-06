@@ -110,6 +110,10 @@ div.cell {
   background-color: white;
 }
 
+.hider:hover {
+  background-color: #909078;
+}
+
 #info-bar {
   display: flex;
   align-items: center;
