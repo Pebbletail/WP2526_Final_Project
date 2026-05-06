@@ -11,10 +11,10 @@ function reset() {
   window.location.reload();
 }
 
-function create_scratchoff(cost, prizes) {
+function create_scratchoff(cost, prizes, images) {
   let body = document.getElementById("scratchoff");
   let rows = body.children;
-  let odds = 8; //chance to get prize per cell is 1/odds
+  let odds = 18; //chance to get prize per cell is 1/odds
   let id = "c0";
 
   for (let i=0;i<rows.length;i++) {
@@ -24,11 +24,13 @@ function create_scratchoff(cost, prizes) {
       r[cell].id = id;
 
 
-      r[cell].textContent = choice(prizes.get(cost));
+      r[cell].innerHTML = `<mark>${choice(prizes.get(cost))}</mark>`;
 
       if (randint(1, odds)==odds) {
         r[cell].classList.add("winning");
-      }
+        r[cell].style.backgroundImage = `url(${choice(images.get("win"))})`;
+      } 
+      else{r[cell].style.backgroundImage = `url(${choice(images.get("loss"))})`;}
 
       let hider = document.createElement("div");
       hider.classList.add("hider");
@@ -46,7 +48,6 @@ function create_scratchoff(cost, prizes) {
 function scratch_cell(cell) {
   cell.classList.remove("show");
   clicked = document.getElementById(cell.id.slice(0, -5));
-  console.log(clicked);
 
   if (clicked.classList.contains("winning") && !clicked.classList.contains("clicked")) {
     gain = Number(clicked.textContent);
@@ -69,6 +70,9 @@ function update_profit_line() {
   pLine = document.getElementById("profitCount");
   prof = (sessionStorage.getItem("profit"));
   pLine.textContent = `Profit: $${prof}`;
+
+  if (prof > 0) {pLine.style.color="green";}
+  if (prof < 0) {pLine.style.color="red"}
 }
 
 function show_dropdown() {
@@ -88,6 +92,25 @@ function refresh_ticket(price) {
 }
 
 
+function initialize_images() {
+  let images = new Map();
+  let win = [];
+  let loss = [];
+  const num = 13;
+  for (let i=1; i<=9; i++) {
+    loss.push(`resources/index/scratcher${i}.jpg`)
+  } 
+  for (let i=10; i<=num; i++) {
+    win.push(`resources/index/scratcher${i}.jpg`)
+  }
+
+  images.set("win", win);
+  images.set("loss", loss);
+
+  return images;
+}
+
+
 function main() {
 
   if (!sessionStorage.getItem("profit")) {
@@ -97,12 +120,14 @@ function main() {
 
   let cost = sessionStorage.getItem("lastCost");
 
+  const images = initialize_images();
+
   const prizes = new Map([
     ["5", [1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 9, 10, 15, 20]],
     ["10", [1, 2, 3, 4, 5, 5, 6, 6, 7, 8, 9, 10, 15, 20, 25]],
     ["25", [1, 5, 5, 6, 6, 7, 7, 8, 9, 10, 15, 15, 20, 25, 25, 30, 30, 40, 45, 100]],
   ])
-  create_scratchoff(cost, prizes);
+  create_scratchoff(cost, prizes, images);
 
   
   update_profit_line();
